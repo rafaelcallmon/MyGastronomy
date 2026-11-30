@@ -16,6 +16,10 @@
     align-self: flex-end;
 }
 
+.btnDiv {
+    align-self: flex-end;
+}
+
 .title {
     text-align: center;
 }

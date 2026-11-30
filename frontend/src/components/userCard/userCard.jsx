@@ -11,9 +11,11 @@ export default function ({user}) {
             <div>Email: {user.email}</div>
             <div>Role: {user.role}</div>
             
-            <Link to={`/admin/users/view/${user._id}`} className={styles.btn}>
-                <button className={styles.btn}><LuSearch/>View details</button>
-            </Link>
+            <div className={styles.btnDiv}>
+                <Link to={`/admin/users/view/${user._id}`}>
+                    <button className={styles.btn}><LuSearch/>View details</button>
+                </Link>
+            </div>
         </div>
     )
 }
