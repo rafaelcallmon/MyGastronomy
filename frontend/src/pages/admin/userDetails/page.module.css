@@ -7,8 +7,9 @@
 }
 
 .userBadge {
-    background-color: #004643;
-    color: #faf0ca;
+    color: #004643;
+    background-color: #faf0ca;
+    box-shadow: 1px 3px 5px 2px rgba(0, 0, 0, 0.109);
     padding: 20px;
     font-size: 40px;
     border-radius: 5px;
@@ -19,12 +20,16 @@
     gap: 0.5em;
     justify-content: center;
     align-items: center;
+    border: none;
 
 }
 
 .pageContent {
     align-self: flex-start;
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .optionsContainer {
@@ -32,25 +37,27 @@
     padding: 5px;
     gap: 0;
     position: relative;
-    box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.109);
+    box-shadow: 0px 3px 5px 2px rgba(0, 0, 0, 0.109);
     border: 1px solid;
     border-radius: 5px;
-    background-color: #004643;
+    background-color: #faf0ca;
+
+    border: none;
 }
 
 .optionsContainer button {
     background: none;
-    color: #dfd7b9;
+    color: #004643;
     border-radius: 20px;
     height: 10px;
 }
 
 .optionsContainer button:hover {
-    background-color: #022b29;
+    background-color: #dfd7b9;
 }
 
-.optionsContainer button.selected {
-    background-color: #022b29;
+.optionsContainer button.selectedOption {
+    background-color: #dfd7b9;
 }
 
 hr {
@@ -63,4 +70,125 @@ hr {
 }
 
 .menuContent {
+    display: flex;
+
 }
+
+.userCard {
+    width: fit-content;
+    height: fit-content;
+    background-color: #004643;
+    color: #faf0ca;
+    padding: 1em;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    break-inside: avoid;
+    margin-bottom: 0.5em;
+    align-self: center;
+}
+
+.cardHeader {
+    text-align: center;
+}
+
+.ordersDataContainer {
+    padding: 0.5em;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.noOrderCard {
+    background-color: #004643;
+    color: #faf0ca;
+    padding: 1em;
+    border-radius: 15px;
+    width: fit-content;
+    margin: auto;
+    margin-top: 100px;
+}
+
+
+.ordersContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.5em;
+    row-gap: 0.5em;
+    align-items: start; 
+}
+
+.pickUpStatus {
+    border-radius: 0.5em;
+    width: fit-content;
+    padding: 0.3em;
+    font-size: large;
+}
+
+.filterContainer {
+    display: flex;
+    gap: 0.5em;
+    flex-wrap: wrap;
+}
+
+.pending, .pendingBtn {
+    background-color: rgb(173, 154, 10);
+}
+
+.completed, .completedBtn {
+    background-color: rgb(43, 116, 23);
+}
+
+.canceled, .canceledBtn {
+    background-color: rgb(155, 57, 57);
+}
+
+.selected {
+    text-decoration: underline;
+}
+
+.filterBtn {
+    height: 40px;
+}
+
+.searchInput, .dateFilter input, .dateFilter select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 1rem;
+    color: #004643;
+    height: 40px;
+}
+
+.searchInput {
+    width: 30%;
+    height: 40px;
+}
+
+.dateFilterContainer {
+    display: flex;
+    gap: 0.5em;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.dateFilter {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.3em;
+}
+
+.dateFilter label {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/*
+Botão pressionado:
+#dfd7b9
+*/

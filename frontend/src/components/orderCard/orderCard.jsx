@@ -41,7 +41,7 @@ export default function OrderCard ({ order, onCancel }) {
                     </div>
                 )}
                 <div>Total: $ {order.total.toFixed(2)}</div>
-                {order.pickUpStatus === 'Pending' && (
+                {order.pickUpStatus === 'Pending' && onCancel !== null && (
                     <button className={styles.cancelOrderBtn} onClick={() => {setOrderToCancel(order)}}><LuTrash/>Cancel</button>
                 )}
             </div>
