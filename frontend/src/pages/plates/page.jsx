@@ -8,11 +8,10 @@ import PlatePopup from "../../components/platePopup/platePopup.jsx"
 import { useCartContext } from "../../contexts/useCartContext.jsx"
 
 export default function Plates() {
-    const { getAvailablePlates, platesList, platesLoading, refetchPlates } = platesServices()
+    const authData = JSON.parse(localStorage.getItem('auth'))
+    const { getAvailablePlates, platesList, platesLoading, refetchPlates } = platesServices(authData?.token)
     const [plateSelected, setPlateSelected] = useState(null)
     const { addToCart } = useCartContext()
-
-    const authData = JSON.parse(localStorage.getItem('auth'))
 
     const handleSelectedPlate = (plate) => {
         setPlateSelected(plate)
@@ -29,7 +28,7 @@ export default function Plates() {
 
     useEffect(() => {
         if (refetchPlates) {
-            getAvailablePlates(authData?.token);
+            getAvailablePlates();
         }
     }, [refetchPlates]);
 

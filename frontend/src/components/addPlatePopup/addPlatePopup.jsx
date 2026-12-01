@@ -6,6 +6,7 @@ import platesServices from "../../services/plates";
 import ToastMessage from "../toastMessage/toastMessage.jsx"
 
 export default function AddPlatePopup({open, onClose}) {
+    const authData = JSON.parse(localStorage.getItem('auth'))
     const ESTADO_INICIAL = {
         name: '',
         price: '',
@@ -19,13 +20,12 @@ export default function AddPlatePopup({open, onClose}) {
     const [ available, setAvailable] = useState(true)
     const [ingredients, setIngredients] = useState(['']);
     const [urlImagemValida, setUrlImagemValida] = useState(null);
-    const { addPlate } = platesServices()
+    const { addPlate } = platesServices(authData?.token)
     const [toast, setToast] = useState({
         visible: false,
         message: "",
         type: 'success'
     })
-    const authData = JSON.parse(localStorage.getItem('auth'))
 
     const handleClose = (e) => {
         setFormData(ESTADO_INICIAL)
@@ -99,7 +99,7 @@ export default function AddPlatePopup({open, onClose}) {
                 
             }
 
-            const result = await addPlate(dadosLimpos, authData?.token)
+            const result = await addPlate(dadosLimpos)
 
             if (!result.success) {
                 throw new Error(result.body)

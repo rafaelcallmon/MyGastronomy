@@ -4,6 +4,7 @@ import styles from "./updatePlatePopup.module.css"
 import platesServices from "../../services/plates.jsx";
 
 export default function UpdatePlatePopup({onClose, onUpdated, onUpdateError, plate}) {
+    const authData = JSON.parse(localStorage.getItem('auth'))
     const ESTADO_INICIAL = {
         name: plate.name,
         price: plate.price,
@@ -17,8 +18,7 @@ export default function UpdatePlatePopup({onClose, onUpdated, onUpdateError, pla
     const [ available, setAvailable] = useState(ESTADO_INICIAL.available)
     const [ingredients, setIngredients] = useState(ESTADO_INICIAL.ingredients);
     const [urlImagemValida, setUrlImagemValida] = useState(true);
-    const { updatePlate } = platesServices()
-    const authData = JSON.parse(localStorage.getItem('auth'))
+    const { updatePlate } = platesServices(authData?.token)
 
     const handleClose = (e) => {
         setFormData(ESTADO_INICIAL)
@@ -85,7 +85,7 @@ export default function UpdatePlatePopup({onClose, onUpdated, onUpdateError, pla
                 
             }
 
-            const result = await updatePlate(plate._id, dadosLimpos, authData?.token)
+            const result = await updatePlate(plate._id, dadosLimpos)
 
             if (!result.success) {
                 throw new Error(result.body)

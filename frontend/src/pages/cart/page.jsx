@@ -9,8 +9,8 @@ import { Link, Navigate } from "react-router-dom"
 export default function Cart() {
     const { cartItems, addToCart, removeFromCart, decreaseItem, clearCart } = useCartContext()
     const [ confirmPopupOpen, setConfirmPopupOpen ] = useState(false)
-    const { sendOrder } = orderServices()
     const authData = JSON.parse(localStorage.getItem('auth'))
+    const { sendOrder } = orderServices(authData?.token)
 
     const handleOpenPopup = (e) => {
         e.preventDefault()
@@ -23,7 +23,7 @@ export default function Cart() {
             return { plateId: item._id, quantity: item.quantity }
         })
 
-        sendOrder(orderData, authData.token)
+        sendOrder(orderData)
         clearCart()
         setConfirmPopupOpen(!confirmPopupOpen)
     }

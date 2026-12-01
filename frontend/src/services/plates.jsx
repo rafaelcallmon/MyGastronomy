@@ -1,13 +1,13 @@
 import { useState } from "react";
 
-export default function platesServices() {
+export default function platesServices(token) {
     const [ platesLoading, setPlatesLoading ] = useState(true)
     const [ refetchPlates, setRefetchPlates ] = useState(true)
     const [ platesList, setPlatesList ] = useState(null)
     
     const url = 'http://localhost:3000/plates'
 
-    const getAvailablePlates = async (token) => {
+    const getAvailablePlates = async () => {
         setPlatesLoading(true)
 
         await fetch(`${url}/availables`, {
@@ -36,7 +36,7 @@ export default function platesServices() {
 
     }
 
-    const getAllPlates = async (token) => {
+    const getAllPlates = async () => {
         setPlatesLoading(true)
 
         await fetch(`${url}`, {
@@ -63,7 +63,7 @@ export default function platesServices() {
         })
     }
 
-    const addPlate = async (plateData, token) => {
+    const addPlate = async (plateData) => {
 
         return await fetch(`${url}`, {
             method: 'POST',
@@ -86,7 +86,7 @@ export default function platesServices() {
         })
     }
 
-    const updatePlate = async (plateId, plateData, token) => {
+    const updatePlate = async (plateId, plateData) => {
 
         return await fetch(`${url}/${plateId}`, {
             method:"PUT",
@@ -112,7 +112,7 @@ export default function platesServices() {
 
     }
 
-    const deletePlate = async (plateId, token) => {
+    const deletePlate = async (plateId) => {
         return await fetch(`${url}/${plateId}`, {
             method:"DELETE",
             headers: {
@@ -135,7 +135,7 @@ export default function platesServices() {
         })
     }
 
-    const deleteManyPlates = async (plateIdsList, token) => {
+    const deleteManyPlates = async (plateIdsList) => {
         return await fetch(`${url}/delete/delete-many`, {
             method:'DELETE',
             body: JSON.stringify(plateIdsList),

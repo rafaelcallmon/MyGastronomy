@@ -6,14 +6,14 @@ import { useState } from "react"
 import PlateCard from "../plateCard/plateCard.jsx"
 
 export default function ConfirmDeletePlatePopup ({onClose, onDeleted, onDeleteError, plate}) {
-    const { deletePlate } = platesServices()
     const authData = JSON.parse(localStorage.getItem('auth'))
+    const { deletePlate } = platesServices(authData?.token)
 
     const handleConfirm = async (e) => {
         e.preventDefault()
 
         try {
-            const result = await deletePlate(plate._id, authData?.token)
+            const result = await deletePlate(plate._id)
 
             if (!result.success) {
                     throw new Error(result.body);
