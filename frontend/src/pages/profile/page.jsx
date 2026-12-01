@@ -10,7 +10,8 @@ import DatePicker from "react-datepicker";
 
 export default function Profile() {    
     const { logout } = useAuth()
-    const { getUserOrders, refetchOrders, ordersList, cancelOrder} = orderServices()
+    const authData = JSON.parse(localStorage.getItem('auth'))
+    const { getUserOrders, refetchOrders, ordersList, cancelOrder} = orderServices(authData?.token)
     const [ selectedStatus, setSelectedStatus ] = useState('All')
     const [ sortOrder, setSortOrder ] = useState('newest')
     const [ selectedMonth, setSelectedMonth ] = useState("all")
@@ -23,11 +24,9 @@ export default function Profile() {
         Number(selectedDate.split('-')[2])
     ) : null
 
-    const authData = JSON.parse(localStorage.getItem('auth'))
-
     useEffect(() => {
         if (refetchOrders) {
-            getUserOrders(authData.user._id, authData.token);
+            getUserOrders(authData?.user._id);
         }
     }, [refetchOrders]);
 
@@ -93,7 +92,7 @@ export default function Profile() {
     
 
     const handleConfirmCancel = async (orderId) => {
-        await cancelOrder(orderId, authData?.token)
+        await cancelOrder(orderId)
     }
 
     const handleLogout = () => {

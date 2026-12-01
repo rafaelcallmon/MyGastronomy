@@ -41,9 +41,6 @@ export const AuthProvider = ({ children }) => {
 
         if (result) {
             setUser(result.user)
-            if (result.user.role === 'admin') {
-                setIsAdmin(true)
-            }
         }
 
         return result

@@ -1,13 +1,13 @@
 import { useState } from "react";
 
-export default function orderServices() {
+export default function orderServices(token) {
     const [ orderLoading, setOrderLoading ] = useState(true)
     const [ refetchOrders, setRefetchOrders ] = useState(true)
     const [ ordersList, setOrdersList ] = useState(null)
     
     const url = 'http://localhost:3000/orders'
 
-    const getUserOrders = (userId, token) => {
+    const getUserOrders = (userId) => {
         setOrderLoading(true)
 
         fetch(`${url}/users/${userId}`, {
@@ -35,7 +35,7 @@ export default function orderServices() {
 
     }
 
-    const getAllOrders = (token) => {
+    const getAllOrders = () => {
         setOrderLoading(true)
 
         fetch(`${url}`, {
@@ -62,7 +62,7 @@ export default function orderServices() {
         })
     }
 
-    const sendOrder = (orderData, token) => {
+    const sendOrder = (orderData) => {
 
         fetch(`${url}`, {
             method: 'POST',
@@ -85,7 +85,7 @@ export default function orderServices() {
 
     }
 
-    const cancelOrder = async (orderId, token) => {
+    const cancelOrder = async (orderId) => {
         try {
             const respone = await fetch(`${url}/cancel/${orderId}`,{
                 method: 'PUT',

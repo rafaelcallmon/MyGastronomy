@@ -1,11 +1,13 @@
 import styles from './navbar.module.css'
 import { LuShoppingCart, LuUser, LuMenu } from "react-icons/lu";
 import { Drawer } from '@mui/material'
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../../contexts/authContext';
 
 export default function Navbar() {
     const [openMenu, setOpenMenu] = useState(false)
+    const { user, isAdmin } = useAuth()
 
     const handleOpenMenu = () => {
         setOpenMenu(!openMenu)
@@ -20,6 +22,11 @@ export default function Navbar() {
                 <div className={styles.navbarLinksContainer}>
                     <Link to={'/'} className={styles.navbarLink}>Home</Link>
                     <Link to={'/plates'} className={styles.navbarLink}>Plates</Link>
+                    {isAdmin ? (
+                        <Link to={'/admin'} className={styles.navbarLink}>Admin</Link>
+                    ) : (
+                        null
+                    )}
                     <Link to={'/cart'}>
                         <LuShoppingCart className={styles.navbarLink}/>
                     </Link>
@@ -50,6 +57,11 @@ export default function Navbar() {
                 <div className={styles.drawer}>
                     <Link to={'/'} className={styles.navbarLink} onClick={handleOpenMenu}>Home</Link>
                     <Link to={'/plates'} className={styles.navbarLink} onClick={handleOpenMenu}>Plates</Link>
+                    {isAdmin ? (
+                        <Link to={'/admin'} className={styles.navbarLink}>Admin</Link>
+                    ) : (
+                        null
+                    )}
                     <Link to={'/profile'} className={styles.navbarLink} onClick={handleOpenMenu}>Profile</Link>
                 </div>
 

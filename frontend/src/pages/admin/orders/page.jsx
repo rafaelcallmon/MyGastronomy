@@ -16,7 +16,8 @@ registerLocale('pt-BR', ptBR)
 
 export default function AdminOrdersPage() {
     const { logout } = useAuth()
-    const { getAllOrders, ordersList, refetchOrders, cancelOrder } = orderServices()
+    const authData = JSON.parse(localStorage.getItem('auth'))
+    const { getAllOrders, ordersList, refetchOrders, cancelOrder } = orderServices(authData?.token)
     const [ selectedStatus, setSelectedStatus ] = useState('All')
     const [ sortOrder, setSortOrder ] = useState('newest')
     const [ selectedMonth, setSelectedMonth ] = useState("all")
@@ -28,11 +29,10 @@ export default function AdminOrdersPage() {
         Number(selectedDate.split('-')[2])
     ) : null
     const [ valueToSearch, setValueToSearch ] = useState('')
-    const authData = JSON.parse(localStorage.getItem('auth'))
 
     useEffect(() => {
         if (refetchOrders) {
-            getAllOrders(authData?.token)
+            getAllOrders()
         }
     }, [refetchOrders])
 
@@ -99,12 +99,15 @@ export default function AdminOrdersPage() {
 
 
     const handleConfirmCancel = async (orderId) => {
-        await cancelOrder(orderId, authData?.token)
+        await cancelOrder(orderId)
     }
 
     const handleLogout = () => {
         logout()
     }
+
+    console.log(sortedOrders);
+    
 
         return (
         <div className={styles.pageContainer}>

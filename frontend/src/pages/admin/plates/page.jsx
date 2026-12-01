@@ -13,7 +13,8 @@ import AdminPlatePopup from "../../../components/adminPlatePopup/adminPlatePopup
 import ConfirmDeleteManyPopup from "../../../components/confirmDeleteManyPopup/confirmDeleteManyPopup.jsx";
 
 export default function AdminPlatesPage() {
-    const { getAvailablePlates, platesList, getAllPlates, addPlate, refetchPlates, deleteManyPlates } = platesServices()
+    const authData = JSON.parse(localStorage.getItem('auth'))
+    const { getAvailablePlates, platesList, getAllPlates, addPlate, refetchPlates, deleteManyPlates } = platesServices(authData?.token)
     const [ isSelectionMode, setIsSelectionMode ] = useState(false)
     const [ platesToDeleteList, setPlatesToDeleteList ] = useState([])
     const [ addPlatePopupOpen, setAddPlatePopupOpen ] = useState(false)
@@ -29,11 +30,10 @@ export default function AdminPlatesPage() {
             message: "",
             type: 'success'
     })
-    const authData = JSON.parse(localStorage.getItem('auth'))
 
     useEffect(() => {
         if (refetchPlates) {
-            getAllPlates(authData?.token)
+            getAllPlates()
         }
     }, [refetchPlates])
 
@@ -72,17 +72,17 @@ export default function AdminPlatesPage() {
         e.preventDefault()
 
         setAddPlatePopupOpen(!addPlatePopupOpen)
-        getAllPlates(authData?.token)
+        getAllPlates()
     }
 
     const handleDeletePlateOpen = (e) => {
         e.preventDefault()
 
-        getAllPlates(authData?.token)
+        getAllPlates()
     }
 
     const handlePlateDeleted = (plateName) => {
-        getAllPlates(authData?.token)
+        getAllPlates()
         setPlateToDelete(null)
 
         setToast({
@@ -102,7 +102,7 @@ export default function AdminPlatesPage() {
     
 
     const handlePlateUpdated = (plateName) => {
-        getAllPlates(authData?.token)
+        getAllPlates()
 
         setPlateToUpdate(null)
         setToast({
@@ -148,7 +148,7 @@ export default function AdminPlatesPage() {
 
     const handleDeleteManyConfirm = async (platesIdsList) => {
         try {
-            const result = await deleteManyPlates(platesIdsList, authData?.token)
+            const result = await deleteManyPlates(platesIdsList)
             console.log(result);
 
             if (result.success) {
