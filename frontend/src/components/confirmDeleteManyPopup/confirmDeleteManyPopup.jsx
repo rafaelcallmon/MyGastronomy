@@ -1,7 +1,6 @@
 import { useState } from "react"
 import styles from "./confirmDeleteManyPopup.module.css"
 import { Dialog } from "@mui/material"
-import platesServices from "../../services/plates"
 import { LuChevronDown, LuChevronUp} from "react-icons/lu";
 
 export default function ConfirmDeleteManyPopup ({onClose, platesToDelete, onConfirm}) {
