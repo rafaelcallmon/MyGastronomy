@@ -68,6 +68,10 @@
     justify-content: center;
 }
 
+.clearBtn {
+    align-self: flex-end;
+}
+
 @media screen and (max-width: 650px) {
     .itemContent p {
         display: none;

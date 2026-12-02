@@ -15,7 +15,7 @@ export default function UserDetailsPage() {
     const [user, setUser] = useState(null);
     const [selectedTab, setSelectedTab] = useState("info")
     const {getUserById} = usersServices(authData?.token)
-    const { getUserOrders, refetchOrders, ordersList} = orderServices()
+    const { getUserOrders, refetchOrders, ordersList} = orderServices(authData?.token)
     const [ selectedStatus, setSelectedStatus ] = useState('All')
     const [ sortOrder, setSortOrder ] = useState('newest')
     const [ selectedMonth, setSelectedMonth ] = useState("all")
@@ -31,7 +31,7 @@ export default function UserDetailsPage() {
 
     useEffect(() => {
         if (refetchOrders) {
-            getUserOrders(authData.user._id, authData.token);
+            getUserOrders(id);
         }
     }, [refetchOrders]);
 
@@ -109,7 +109,7 @@ export default function UserDetailsPage() {
         <>
             <div className={styles.pageContainer}>
                 <div className={styles.userBadge}>
-                    <LuUser/> Viewing user: {user.fullname}
+                    <LuUser/> Viewing user: {user.email}
                 </div>
 
                 <div className={`${styles.pageContent}`}>
@@ -232,8 +232,7 @@ export default function UserDetailsPage() {
                                 </div>
                             ) : (
                                 <div className={styles.noOrderCard}>
-                                    You do not have orders yet. <br /> <br />
-                                    <Link to={"/plates"} className={styles.platesLink}>Click here to see our plates</Link>
+                                    No orders yet.
                                 </div>
                             )
                         ) }

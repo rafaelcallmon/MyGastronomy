@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useCartContext } from "../../contexts/useCartContext"
 import styles from "./page.module.css"
-import { LuCircleMinus } from 'react-icons/lu'
+import { LuCircleMinus, LuTrash } from 'react-icons/lu'
 import ConfirmOrderPopupPopup from "../../components/confirmOrderPopup/confirmOrderPopup"
 import orderServices from "../../services/order"
 import { Link, Navigate } from "react-router-dom"
@@ -10,6 +10,11 @@ export default function Cart() {
     const { cartItems, addToCart, removeFromCart, decreaseItem, clearCart } = useCartContext()
     const [ confirmPopupOpen, setConfirmPopupOpen ] = useState(false)
     const authData = JSON.parse(localStorage.getItem('auth'))
+    const [toast, setToast] = useState({
+            visible: false,
+            message: "",
+            type: 'success'
+    })
     const { sendOrder } = orderServices(authData?.token)
 
     const handleOpenPopup = (e) => {
@@ -69,6 +74,7 @@ export default function Cart() {
                     </div>
                 </section>
 
+                <button className={styles.clearBtn} onClick={clearCart}><LuTrash/> Clear cart</button>
                 <button className={styles.confirmBtn} onClick={handleOpenPopup}> Confirm your order</button>
             </div>
 

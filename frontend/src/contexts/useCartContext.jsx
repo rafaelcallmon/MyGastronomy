@@ -10,6 +10,8 @@ export function CartProvider({ children }) {
             const checkItemAlready = currentItems.find((cartItem) => {
                 return cartItem._id === itemToAdd._id
             })
+            console.log("Inserindo");
+            
 
             if (!checkItemAlready) {
                 return [
@@ -37,7 +39,6 @@ export function CartProvider({ children }) {
 
     const decreaseItem = (itemToDecrease) => {
         if (itemToDecrease.quantity === 1) {
-            removeFromCart(itemToDecrease._id)
             return
         }
 
