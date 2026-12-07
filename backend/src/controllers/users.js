@@ -26,6 +26,16 @@ export default class UsersControllers {
         }
     }
 
+    async getUserInfo(userId) {
+        try {
+            const userInfo = await this.dataAccess.getUserInfo(userId)
+
+            return ok(userInfo)
+        } catch (error) {
+            return serverError(error)
+        }
+    }
+
     async deleteUser(userId) {
         try {
             const result = await this.dataAccess.deleteUser(userId)

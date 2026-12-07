@@ -66,4 +66,14 @@ export default class OrdersControllers {
         }
     }
 
+    async completeOrder(orderId, user) {
+        try {
+            const result = await this.dataAccess.completeOrder(orderId, user)
+
+            return ok(result)
+        } catch (error) {
+            return serverError(error)
+        }
+    }
+
 }

@@ -180,4 +180,31 @@ export default class OrdersDataAccess {
 
         return result
     }
+
+    async completeOrder(orderId, user) {
+        const order = await Mongo.db
+        .collection(collectionName)
+        .findOne({_id: new ObjectId(orderId)})
+
+        if (!order) {
+            throw new Error("Order not found!")
+        }
+
+        if (order.userId.toString() !== user._id.toString() && user.role !== 'admin') {
+            throw new Error("This order is not yours to complete")
+        }
+
+        if (order.pickUpStatus !== "Pending") {
+            throw new Error(`This order cannot be completed. Pickup status: ${order.pickUpStatus}`)
+        }
+
+        const result = await Mongo.db
+            .collection(collectionName)
+            .findOneAndUpdate(
+                {_id: new ObjectId(orderId)},
+                {$set: {pickUpStatus: 'Completed'}}
+            )
+
+        return result
+    }
 }

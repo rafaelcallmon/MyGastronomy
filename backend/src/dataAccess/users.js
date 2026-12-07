@@ -22,6 +22,97 @@ export default class UsersDataAccess {
         return result
     }
 
+    async getUserInfo(userId) {
+        const result = await Mongo.db
+        .collection(collectionName)
+        .aggregate([
+            {
+                $match: {
+                    _id: new ObjectId(userId)
+                }
+            },
+            {
+                $lookup: {
+                    from: "orders",
+                    let: {userId: "$_id"},
+                    pipeline: [
+                        {
+                            $match: {
+                                $expr: {
+                                    $eq: ["$userId", "$$userId"]
+                                }
+                            }
+                        },
+                        {
+                            $group: {
+                                _id: null,
+                                total: { $sum: 1 },
+                                completed: {
+                                    $sum: {
+                                        $cond: [
+                                            {$eq: ["$pickUpStatus", "Completed"]},
+                                            1,
+                                            0
+                                        ]
+                                    }
+                                },
+                                pending: {
+                                    $sum: {
+                                        $cond: [
+                                            { $eq: ["$pickUpStatus", "Pending"] },
+                                            1,
+                                            0
+                                        ]
+                                    }
+                                },
+                                canceled: {
+                                    $sum: {
+                                        $cond: [
+                                            { $eq: ["$pickUpStatus", "Canceled"] },
+                                            1,
+                                            0
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    as: "ordersStats"
+                }
+            },
+            {
+                $unwind: {
+                    path: "$orderStats",
+                    preserveNullAndEmptyArrays: true
+                }
+            },
+            {
+                $addFields: {
+                    ordersStats: {
+                        $ifNull: [
+                            "$ordersStats",
+                            {
+                                total: 0,
+                                completed: 0,
+                                pending: 0,
+                                canceled: 0
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                $project: {
+                    password: 0,
+                    salt: 0
+                }
+            }
+        ])
+        .toArray()
+
+        return result
+    }
+
     async deleteUser(userId) {
         const result = await Mongo.db
         .collection(collectionName)
