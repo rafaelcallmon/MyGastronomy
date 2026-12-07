@@ -58,15 +58,28 @@
     cursor: pointer;
 }
 
-.cancelOrderBtn {
+.statusBtnsContainer {
+    display: flex;
     align-self: flex-end;
-    font-size: 17px;
+    gap: 0.2em;
+    position: absolute;
+    bottom: 20px;
+}
+
+.cancelOrderBtn {
     background-color: rgb(155, 57, 57);
+    font-size: 17px;
     cursor: pointer;
     width: 120px;
     height: 40px;
-    position: absolute;
-    bottom: 20px;
+}
+
+.completeOrderBtn {
+    background-color: rgb(43, 116, 23);
+    font-size: 17px;
+    cursor: pointer;
+    width: 140px;
+    height: 40px;
 }
 
 @media screen and (max-width: 600px) {

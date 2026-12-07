@@ -14,7 +14,7 @@ export default function UserDetailsPage() {
     const { id } = useParams();
     const [user, setUser] = useState(null);
     const [selectedTab, setSelectedTab] = useState("info")
-    const {getUserById} = usersServices(authData?.token)
+    const {getUserInfo} = usersServices(authData?.token)
     const { getUserOrders, refetchOrders, ordersList} = orderServices(authData?.token)
     const [ selectedStatus, setSelectedStatus ] = useState('All')
     const [ sortOrder, setSortOrder ] = useState('newest')
@@ -37,11 +37,11 @@ export default function UserDetailsPage() {
 
     useEffect(() => {
         const fetchUser = async () => {
-            const result = await getUserById(id);
+            const result = await getUserInfo(id);
 
             console.log(result);
 
-            setUser(result);
+            setUser(result[0]);
         }
 
         fetchUser();
@@ -51,6 +51,9 @@ export default function UserDetailsPage() {
     if (!user) {
             return <Loading></Loading>
     }
+
+    console.log(ordersList);
+    
 
     const getOrderDate = (order) => {
         const orderPickupData = order.pickupTime.split(" - ")
@@ -128,9 +131,10 @@ export default function UserDetailsPage() {
                                     <div>Name: {user.fullname}</div>
                                     <div>Email: {user.email}</div>
                                     <div>Role: {user.role}</div>
-                                    <div>Total of orders: </div>
-                                    <div>Completed orders: </div>
-                                    <div>Canceled orders: </div>
+                                    <div>Total of orders: {user.ordersStats[0].total}</div>
+                                    <div>Completed orders: {user.ordersStats.completed}</div>
+                                    <div>Pending orders: {user.ordersStats.pending}</div>
+                                    <div>Canceled orders: {user.ordersStats.canceled}</div>
                                 </div>
                             </div>
                         ) : (

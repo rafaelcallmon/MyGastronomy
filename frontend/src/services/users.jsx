@@ -58,5 +58,29 @@ export default function usersServices(token) {
         
     } 
 
-    return {getAllUsers, getUserById, usersLoading, refetchUsers, usersList}
+    const getUserInfo = async (userId) => {
+        const user = await fetch(`${url}/info/${userId}`, {
+            method:'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            }
+        })
+        .then(response => response.json())
+        .then((result) => {
+            if (result.success) {
+                return result.body
+            } else {
+                console.log(result);
+            }
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+
+        return user
+        
+    } 
+
+    return {getAllUsers, getUserById, getUserInfo, usersLoading, refetchUsers, usersList}
 }

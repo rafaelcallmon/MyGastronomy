@@ -11,7 +11,7 @@ import DatePicker from "react-datepicker";
 export default function Profile() {    
     const { logout } = useAuth()
     const authData = JSON.parse(localStorage.getItem('auth'))
-    const { getUserOrders, refetchOrders, ordersList, cancelOrder} = orderServices(authData?.token)
+    const { getUserOrders, refetchOrders, ordersList, cancelOrder, completeOrder} = orderServices(authData?.token)
     const [ selectedStatus, setSelectedStatus ] = useState('All')
     const [ sortOrder, setSortOrder ] = useState('newest')
     const [ selectedMonth, setSelectedMonth ] = useState("all")
@@ -93,6 +93,10 @@ export default function Profile() {
 
     const handleConfirmCancel = async (orderId) => {
         await cancelOrder(orderId)
+    }
+
+    const handleConfirmComplete = async (orderId) => {
+        await completeOrder(orderId)
     }
 
     const handleLogout = () => {
@@ -199,7 +203,7 @@ export default function Profile() {
 
                     <div className={styles.ordersContainer}>
                         {sortedOrders.map((order) => {
-                            return <OrderCard key={order._id} order={order} onCancel={handleConfirmCancel}></OrderCard>
+                            return <OrderCard key={order._id} order={order} onCancel={handleConfirmCancel} onComplete={handleConfirmComplete}></OrderCard>
                         })}
                     </div>
                         

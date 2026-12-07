@@ -49,4 +49,11 @@ ordersRouter.put('/cancel/:id', authMiddleware, async (req, res) => {
     res.status(statusCode).send({ success, statusCode, body })
 })
 
+// Comfirmar recebimento de pedido
+ordersRouter.put('/complete/:id', authMiddleware, async(req, res) => {
+    const { success, statusCode, body } = await ordersControllers.completeOrder(req.params.id, req.user)
+
+    res.status(statusCode).send({ success, statusCode, body })
+})
+
 export default ordersRouter

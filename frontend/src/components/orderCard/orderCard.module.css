@@ -33,14 +33,27 @@
     background-color: rgb(155, 57, 57);
 }
 
-.cancelOrderBtn {
-    background-color: rgb(155, 57, 57);
+.statusBtnsContainer {
+    display: flex;
     align-self: flex-end;
-    font-size: 17px;
-    cursor: pointer;
+    gap: 0.2em;
     position: absolute;
     bottom: 20px;
+}
+
+.cancelOrderBtn {
+    background-color: rgb(155, 57, 57);
+    font-size: 17px;
+    cursor: pointer;
     width: 120px;
+    height: 40px;
+}
+
+.completeOrderBtn {
+    background-color: rgb(43, 116, 23);
+    font-size: 17px;
+    cursor: pointer;
+    width: 140px;
     height: 40px;
 }
 

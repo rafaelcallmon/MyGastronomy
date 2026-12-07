@@ -14,8 +14,16 @@ usersRouter.get('/', authMiddleware, adminMiddleware, async (req, res) => {
     res.status(statusCode).send({ success, statusCode, body })
 })
 
+// Pega dados de um usuário específico
 usersRouter.get('/:id', authMiddleware, adminMiddleware, async (req, res) => {
     const { success, statusCode, body } = await usersControllers.getUserById(req.params.id)
+
+    res.status(statusCode).send({ success, statusCode, body })
+})
+
+// Pega dados e informações de pedidos de um usuário específico
+usersRouter.get('/info/:id', authMiddleware, adminMiddleware, async (req, res) => {
+    const { success, statusCode, body } = await usersControllers.getUserInfo(req.params.id)
 
     res.status(statusCode).send({ success, statusCode, body })
 })
