@@ -109,5 +109,29 @@ export default function orderServices(token) {
         }
     }
 
-    return { getUserOrders, getAllOrders, orderLoading, refetchOrders, setRefetchOrders, ordersList, sendOrder, cancelOrder }
+    const completeOrder = async (orderId) => {
+        try {
+            const respone = await fetch(`${url}/complete/${orderId}`,{
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+
+            const result = await respone.json()
+
+            console.log(result);
+            
+            if (result.success) {
+                setRefetchOrders(true)
+            }
+
+            return result
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    return { getUserOrders, getAllOrders, orderLoading, refetchOrders, setRefetchOrders, ordersList, sendOrder, cancelOrder, completeOrder }
 }

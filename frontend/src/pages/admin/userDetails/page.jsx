@@ -52,7 +52,7 @@ export default function UserDetailsPage() {
             return <Loading></Loading>
     }
 
-    console.log(user);
+    console.log(ordersList);
     
 
     const getOrderDate = (order) => {
