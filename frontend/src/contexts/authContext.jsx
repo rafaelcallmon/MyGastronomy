@@ -2,11 +2,13 @@ import { createContext, useState, useEffect, useContext } from "react";
 import authServices from "../services/auth";
 
 const AuthContext = createContext(null)
+// Comentario
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null)
     const [loading, setLoading] = useState(true);
-    const isAdmin = user?.role === 'admin'
+    const isAdmin = user?.role.isAdmin
+
     const { login, logout, signup, getUser } = authServices()
 
     useEffect(() => {
