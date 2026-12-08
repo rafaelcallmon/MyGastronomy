@@ -3,9 +3,9 @@ import styles from "./page.module.css"
 import usersServices from "../../../services/users"
 import Loading from "../../loading/page.jsx"
 import UserCard from "../../../components/userCard/userCard.jsx"
+import { Link } from "@mui/material"
 
 export default function AdminUsersPage() {
-    const [searchValue, setSearchValue] = useState("")
     const authData = JSON.parse(localStorage.getItem('auth'))
     const [valueToSearch, setValueToSearch] = useState('')
     const [ selectedRole, setSelectedRole ] = useState('all')

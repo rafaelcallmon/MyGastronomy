@@ -82,7 +82,7 @@ export default class UsersDataAccess {
             },
             {
                 $unwind: {
-                    path: "$orderStats",
+                    path: "$ordersStats",
                     preserveNullAndEmptyArrays: true
                 }
             },
