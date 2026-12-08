@@ -3,6 +3,25 @@ import { ObjectId } from "mongodb"
 
 const collectionName = 'orders'
 
+function validateDateFormat(value) {
+    const regex = /^(?:[01]\d|2[0-3]):[0-5]\d - (0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+
+    if (!regex.test(value)) return false;
+
+    const [day, month, year] = value
+        .split(" - ")[1]
+        .split("/")
+        .map(Number);
+
+    const date = new Date(year, month - 1, day);
+
+    return (
+        date.getFullYear() === year &&
+        date.getMonth() === month - 1 &&
+        date.getDate() === day
+    );
+}
+
 export default class OrdersDataAccess {
     async getOrders() {
         const result = await Mongo.db
@@ -36,7 +55,19 @@ export default class OrdersDataAccess {
         return result
     }
 
-    async getOrdersByUserId(userId) {
+    async getOrdersByUserId(userId, user) {
+        const userFound = await Mongo.db
+        .collection('users')
+        .findOne({_id: new ObjectId(userId)})
+
+        if (!userFound) {
+            throw new Error("User not found")
+        }
+
+        if (userFound._id.toString() !== user._id.toString() && user.role !== 'admin') {
+            throw new Error(`You cannot get other users' orders.`)
+        }
+
         const result = await Mongo.db
         .collection(collectionName)
         .aggregate([
@@ -71,10 +102,27 @@ export default class OrdersDataAccess {
         return result
     }
 
-    async addOrder(orderData) {
+    async addOrder(orderData, user) {
         console.log(orderData);
         
         const { items, ...orderDataRest } = orderData
+        
+
+        if (!validateDateFormat(orderDataRest.pickupTime)) {
+            throw new Error(`Invalid pickup time input: ${orderDataRest.pickupTime}. Please use this format: 00:00 - DD/MM/YYYY with a valid date and hour`)
+        }
+
+        const userFound = await Mongo.db
+        .collection('users')
+        .findOne({_id: new ObjectId(orderDataRest.userId)})
+
+        if (!userFound) {
+            throw new Error("User not found")
+        }
+
+        if (userFound._id.toString() !== user._id.toString()) {
+            throw new Error(`You make an order for other user`)
+        }
 
         await Promise.all(
             items.map(async (item) => {
@@ -126,7 +174,28 @@ export default class OrdersDataAccess {
         return result
     } 
 
-    async deleteOrder(orderId) {
+    async deleteOrder(orderId, user) {
+        const order = await Mongo.db
+        .collection(collectionName)
+        .findOne({ _id: new ObjectId(orderId) })
+
+        if (!order) {
+            throw new Error("Order not found")
+        }
+
+
+        const userFound = await Mongo.db
+        .collection('users')
+        .findOne({_id: new ObjectId(order.userId)})
+
+        if (!userFound) {
+            throw new Error("User not found")
+        }
+
+        if (userFound._id.toString() !== user._id.toString() && user.role !== 'admin') {
+            throw new Error(`You cannot delete other users orders`)
+        }
+
         const itemsToDelete = await Mongo.db
         .collection('orderItems')
         .deleteMany({orderId: new ObjectId(orderId)})

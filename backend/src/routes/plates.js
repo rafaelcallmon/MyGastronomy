@@ -21,6 +21,7 @@ platesRouter.get('/availables', authMiddleware, async (req, res) => {
     res.status(statusCode).send({ success, statusCode, body })
 })
 
+// Criar prato
 platesRouter.post('/', authMiddleware, adminMiddleware, async (req, res) => {
     const { success, statusCode, body } = await platesControllers.addPlate(req.body)
 

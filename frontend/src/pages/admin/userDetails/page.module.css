@@ -4,6 +4,12 @@
     align-items: center;
     gap: 25px;
     margin-top: 30px;
+    position: relative;
+}
+
+.goBackBtn {
+    position: absolute;
+    left: 0;
 }
 
 .userBadge {
