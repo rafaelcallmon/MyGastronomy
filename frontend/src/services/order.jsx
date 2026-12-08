@@ -7,10 +7,10 @@ export default function orderServices(token) {
     
     const url = 'http://localhost:3000/orders'
 
-    const getUserOrders = (userId) => {
+    const getUserOrders = async (userId) => {
         setOrderLoading(true)
 
-        fetch(`${url}/users/${userId}`, {
+        await fetch(`${url}/users/${userId}`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
@@ -35,10 +35,10 @@ export default function orderServices(token) {
 
     }
 
-    const getAllOrders = () => {
+    const getAllOrders = async () => {
         setOrderLoading(true)
 
-        fetch(`${url}`, {
+        await fetch(`${url}`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
@@ -62,9 +62,9 @@ export default function orderServices(token) {
         })
     }
 
-    const sendOrder = (orderData) => {
+    const sendOrder = async (orderData) => {
 
-        fetch(`${url}`, {
+        await fetch(`${url}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

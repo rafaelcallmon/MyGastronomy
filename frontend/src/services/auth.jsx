@@ -42,6 +42,10 @@ export default function authServices () {
 
             const result = await response.json()
 
+            if (!result.success) {
+                return result
+            }
+
             if (result.success && result.body.token) {
                 const authData = {
                     token: result.body.token,
@@ -79,6 +83,10 @@ export default function authServices () {
             })
 
             const result = await respone.json()
+
+            if (!result.success) {
+                return result
+            }
 
             if (result.success && result.body.token) {
                 const authData = {

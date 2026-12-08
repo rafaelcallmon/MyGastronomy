@@ -15,7 +15,7 @@ export default function UserDetailsPage() {
     const [user, setUser] = useState(null);
     const [selectedTab, setSelectedTab] = useState("info")
     const {getUserInfo} = usersServices(authData?.token)
-    const { getUserOrders, refetchOrders, ordersList} = orderServices(authData?.token)
+    const { getUserOrders, refetchOrders, orderLoading, ordersList} = orderServices(authData?.token)
     const [ selectedStatus, setSelectedStatus ] = useState('All')
     const [ sortOrder, setSortOrder ] = useState('newest')
     const [ selectedMonth, setSelectedMonth ] = useState("all")
@@ -48,7 +48,7 @@ export default function UserDetailsPage() {
 
     }, [id]);
 
-    if (!user) {
+    if (!user || orderLoading) {
             return <Loading></Loading>
     }
 
@@ -131,7 +131,7 @@ export default function UserDetailsPage() {
                                     <div>Name: {user.fullname}</div>
                                     <div>Email: {user.email}</div>
                                     <div>Role: {user.role}</div>
-                                    <div>Total of orders: {user.ordersStats[0].total}</div>
+                                    <div>Total of orders: {user.ordersStats.total}</div>
                                     <div>Completed orders: {user.ordersStats.completed}</div>
                                     <div>Pending orders: {user.ordersStats.pending}</div>
                                     <div>Canceled orders: {user.ordersStats.canceled}</div>

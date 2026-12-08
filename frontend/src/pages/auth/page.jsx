@@ -6,11 +6,17 @@ import { Navigate } from 'react-router-dom'
 import { LuLogIn } from "react-icons/lu";
 import { useAuth } from "../../contexts/authContext.jsx"
 import Loading from "../loading/page.jsx"
+import ToastMessage from "../../components/toastMessage/toastMessage.jsx"
 
 export default function Auth() {
     const [formType, setFormType] = useState('login')
     const [formData, setFormData] = useState(null)
     const { login, signup, loading} = useAuth()
+    const [ toast, setToast ] = useState({
+        visible: false,
+        type: null,
+        message: ''
+    })
     const authData = JSON.parse(localStorage.getItem('auth'))
 
     if (authData) {
@@ -36,23 +42,54 @@ export default function Auth() {
         console.log(formData)
     }
 
-    const handleSubmitForm = (e) => {
+    const handleSubmitForm = async (e) => {
         e.preventDefault()
 
         switch (formType) {
             case 'login':
-                login(formData)
+                try {
+                    const result = await login(formData)
+                    
+                    if (!result.success) {
+                        throw new Error(result.body.text)
+                    }
+                } catch (error) {
+                    setToast({
+                        visible: true,
+                        type: 'error',
+                        message: error.message || "Error during login"
+                    })
+                }
 
                 break
             case 'signup':
-                if (formData.password !== formData.confirmPassword) {
-                    console.log("Passwords do not match");
-                    return
-                }
-                signup(formData)
+                try {
+                    if (formData.password !== formData.confirmPassword) {
+                        throw new Error("Passwords do not match")
+                    }
 
-                break
+                    const result = await signup(formData)
+
+                    if (!result.success) {
+                        throw new Error(result.body.text)
+                    }
+
+                    break
+                } catch (error) {
+                    setToast({
+                        visible: true,
+                        type: 'error',
+                        message: error.message || "Error during login"
+                    })
+                }
         }
+    }
+
+    const hideToast = () => {
+        setToast((prev) => ({
+            ...prev,
+            visible: false,
+        }))
     }
 
     if (loading) {
@@ -131,6 +168,8 @@ export default function Auth() {
                         </form>
                     </>
                 ): null}
+
+                <ToastMessage visible={toast.visible} onHide={hideToast} type={toast.type} message={toast.message}/>
         </div>
     )
 }
