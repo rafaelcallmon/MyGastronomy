@@ -16,9 +16,9 @@ export default class OrdersControllers {
         }
     }
 
-    async getOrdersByUserId(userId) {
+    async getOrdersByUserId(userId, user) {
         try {
-            const orders = await this.dataAccess.getOrdersByUserId(userId)
+            const orders = await this.dataAccess.getOrdersByUserId(userId, user)
 
             return ok(orders)
         } catch (error) {
@@ -26,9 +26,9 @@ export default class OrdersControllers {
         }
     }
 
-    async addOrder(ordersData) {
+    async addOrder(ordersData, user) {
         try {
-            const result = await this.dataAccess.addOrder(ordersData) 
+            const result = await this.dataAccess.addOrder(ordersData, user) 
 
             return ok(result)
         } catch (error) {
@@ -36,9 +36,9 @@ export default class OrdersControllers {
         }
     }
 
-    async deleteOrder(ordersId) {
+    async deleteOrder(ordersId, user) {
         try {
-            const result = await this.dataAccess.deleteOrder(ordersId)
+            const result = await this.dataAccess.deleteOrder(ordersId, user)
 
             return ok(result)
         } catch (error) {

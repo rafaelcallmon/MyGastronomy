@@ -8,6 +8,7 @@ import { FaClipboardUser } from "react-icons/fa6";
 import orderServices from "../../../services/order.jsx";
 import DatePicker from "react-datepicker";
 import OrderCard from "../../../components/orderCard/orderCard.jsx";
+import { IoArrowBackSharp } from "react-icons/io5";
 
 export default function UserDetailsPage() {
     const authData = JSON.parse(localStorage.getItem('auth'))
@@ -111,6 +112,8 @@ export default function UserDetailsPage() {
     return (
         <>
             <div className={styles.pageContainer}>
+                <Link to="/admin/users"><button className={styles.goBackBtn}><IoArrowBackSharp/>Users panel</button></Link>
+
                 <div className={styles.userBadge}>
                     <LuUser/> Viewing user: {user.email}
                 </div>
