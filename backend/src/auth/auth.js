@@ -55,6 +55,20 @@ authRouter.post('/signup', async (req, res) => {
         })
     }
 
+    const role = await Mongo.db
+        .collection('roles')
+        .findOne({ key: 'cliente' })
+
+    if (!role) {
+        return res.status(500).send({
+            success: false,
+            statusCode: 500,
+            body: {
+                text: 'Default user role not found!'
+            }
+        })
+    }
+
     const salt = crypto.randomBytes(16)
     crypto.pbkdf2(req.body.password, salt, 310000, 16, 'sha256', async (error, hashedPassword) => {
         if (error) {
@@ -75,7 +89,7 @@ authRouter.post('/signup', async (req, res) => {
             email: req.body.email,
             password: hashedPassword,
             salt: salt,
-            role: "user"
+            roleKey: "cliente"
         })
 
         if (result.insertedId) {
@@ -83,7 +97,26 @@ authRouter.post('/signup', async (req, res) => {
             .collection(collectionName)
             .findOne({ _id: new ObjectId(result.insertedId) })
 
-            const token = jwt.sign(user, process.env.JWT_SECRET)
+            const token = jwt.sign(
+                { _id: user._id.toString(), roleKey: user.roleKey },
+                process.env.JWT_SECRET
+            )
+
+            const role = await Mongo.db
+            .collection('roles')
+            .findOne({ key: user.roleKey })
+
+            const publicUser = {
+                _id: user._id,
+                fullname: user.fullname,
+                email: user.email,
+                role: {
+                    key: role.key,
+                    name: role.name,
+                    isAdmin: role.isAdmin,
+                    permissions: role.permissions
+                }
+            }
 
             return res.send({
                 success: true,
@@ -91,7 +124,7 @@ authRouter.post('/signup', async (req, res) => {
                 body: {
                     text: 'User registered successfully!',
                     token: token,
-                    user,
+                    user: publicUser,
                     logged: true
                 }
             })
@@ -101,7 +134,7 @@ authRouter.post('/signup', async (req, res) => {
 
 authRouter.post('/login', async (req, res) => {
 
-    passport.authenticate('local', (error, user) => {
+    passport.authenticate('local', async (error, user) => {
         if (error) {
             return res.status(500).send({
                 success: false,
@@ -123,14 +156,43 @@ authRouter.post('/login', async (req, res) => {
             })
         }
 
-        const token = jwt.sign(user, process.env.JWT_SECRET)
+        const token = jwt.sign(
+                { _id: user._id.toString(), roleKey: user.roleKey },
+                process.env.JWT_SECRET
+            )
+
+        const role = await Mongo.db
+        .collection('roles')
+        .findOne({ key: user.roleKey })
+
+        if (!role) {
+            return res.status(500).send({
+                success: false,
+                statusCode: 500,
+                body: {
+                    text: 'User role not found!'
+                }
+            })
+        }
+
+        const publicUser = {
+                _id: user._id,
+                fullname: user.fullname,
+                email: user.email,
+                role: {
+                    key: role.key,
+                    name: role.name,
+                    isAdmin: role.isAdmin,
+                    permissions: role.permissions
+                }
+            }
 
         return res.status(200).send({
                 success: true,
                 statusCode: 200,
                 body: {
                     text: 'User logged in correctly',
-                    user,
+                    user: publicUser,
                     token
                 }
             })
@@ -152,14 +214,50 @@ authRouter.get('/authenticate', async (req, res) => {
     const token = authHeader.split(' ')[1]
 
     try {
-        const user = jwt.verify(token, process.env.JWT_SECRET)
+        const tokenData = jwt.verify(token, process.env.JWT_SECRET)
+
+        const user = await Mongo.db
+            .collection(collectionName)
+            .findOne({
+                _id: new ObjectId(tokenData._id)
+            })
+
+        if (!user) {
+            return res.status(401).send({
+                success: false,
+                message: 'User not found'
+            })
+        }
+
+        const role = await Mongo.db
+        .collection('roles')
+        .findOne({ key: user.roleKey })
+
+        if (!role) {
+            return res.status(403).send({
+                success: false,
+                message: 'User role not found'
+            })
+        }
+
+        const publicUser = {
+            _id: user._id,
+            fullname: user.fullname,
+            email: user.email,
+            role: {
+                key: role.key,
+                name: role.name,
+                isAdmin: role.isAdmin,
+                permissions: role.permissions
+            }
+        }
     
-        req.user = user
+        req.user = publicUser
     
         return res.status(200).send({
                 success: true,
                 statusCode: 200,
-                body: user
+                body: publicUser
             })
     } catch (error) {
         res.status(401).send({

@@ -122,7 +122,7 @@ export default class UsersDataAccess {
             throw new Error("User not found")
         }
 
-        if (userId !== user._id && user.role !== 'admin') {
+        if (userId !== user._id && !user.role.isAdmin) {
             throw new Error("You cannot delete other users")
         }
 
@@ -142,7 +142,7 @@ export default class UsersDataAccess {
             throw new Error("User not found")
         }
 
-        if (userId !== user._id && user.role !== 'admin') {
+        if (userId !== user._id && !user.role.isAdmin) {
             throw new Error("You cannot change other users data")
         }
 

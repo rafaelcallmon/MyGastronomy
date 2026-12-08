@@ -14,6 +14,25 @@ import permissions from '../config/permissions.js'
 
 config()
 
+const roles = [
+    {
+        key: 'admin',
+        name: 'Administrador',
+        description: 'Acesso administrativo completo ao sistema',
+        isAdmin: true,
+        isSystem: true,
+        permissions: permissions.map(permission => permission.key)
+    },
+    {
+        key: 'cliente',
+        name: 'Cliente',
+        description: 'Usuário com acesso às funcionalidades de cliente',
+        isAdmin: false,
+        isSystem: true,
+        permissions: []
+    }
+]
+
 async function seed() {
     try {
         const connectionResult = await Mongo.connect({
@@ -55,6 +74,32 @@ async function seed() {
                 { upsert: true }
             )
         }
+
+        // Inserindo cargos
+        const rolesCollection = Mongo.db.collection('roles')
+
+        await rolesCollection.createIndex(
+            { key: 1 },
+            { unique: true }
+        )
+
+        for (const role of roles) {
+            const now = new Date()
+
+            await rolesCollection.updateOne(
+                { key: role.key },
+                {
+                    $setOnInsert: {
+                        ...role,
+                        createdAt: now,
+                        updatedAt: now
+                    }
+                },
+                { upsert: true }
+            )
+        }
+
+        console.log('Cargos cadastrados com sucesso!')
     } catch (error) {
         console.error('Erro ao executar seed: ', error)
         process.exitCode = 1

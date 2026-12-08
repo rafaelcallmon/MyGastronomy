@@ -60,11 +60,14 @@ export default class OrdersDataAccess {
         .collection('users')
         .findOne({_id: new ObjectId(userId)})
 
+        console.log(user);
+        
+
         if (!userFound) {
             throw new Error("User not found")
         }
 
-        if (userFound._id.toString() !== user._id.toString() && user.role !== 'admin') {
+        if (userFound._id.toString() !== user._id.toString() && !user.role.isAdmin) {
             throw new Error(`You cannot get other users' orders.`)
         }
 
@@ -192,7 +195,7 @@ export default class OrdersDataAccess {
             throw new Error("User not found")
         }
 
-        if (userFound._id.toString() !== user._id.toString() && user.role !== 'admin') {
+        if (userFound._id.toString() !== user._id.toString() && !user.role.isAdmin) {
             throw new Error(`You cannot delete other users orders`)
         }
 
@@ -232,7 +235,7 @@ export default class OrdersDataAccess {
             throw new Error("Order not found")
         }
 
-        if (order.userId.toString() !== user._id.toString() && user.role !== 'admin') {
+        if (order.userId.toString() !== user._id.toString() && !user.role.isAdmin) {
             throw new Error("This order is not yours to delete")
         }
 
@@ -259,7 +262,7 @@ export default class OrdersDataAccess {
             throw new Error("Order not found!")
         }
 
-        if (order.userId.toString() !== user._id.toString() && user.role !== 'admin') {
+        if (order.userId.toString() !== user._id.toString() && !user.role.isAdmin) {
             throw new Error("This order is not yours to complete")
         }
 
