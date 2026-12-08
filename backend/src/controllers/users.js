@@ -36,9 +36,9 @@ export default class UsersControllers {
         }
     }
 
-    async deleteUser(userId) {
+    async deleteUser(userId, user) {
         try {
-            const result = await this.dataAccess.deleteUser(userId)
+            const result = await this.dataAccess.deleteUser(userId, user)
 
             return ok(result)
         } catch (error) {
@@ -46,9 +46,9 @@ export default class UsersControllers {
         }
     }
 
-    async updateUser(userId, userData) {
+    async updateUser(userId, userData, user) {
         try {
-            const result = await this.dataAccess.updateUser(userId, userData)
+            const result = await this.dataAccess.updateUser(userId, userData, user)
 
             return ok(result)
         } catch (error) {

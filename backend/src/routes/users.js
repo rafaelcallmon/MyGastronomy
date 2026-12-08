@@ -29,15 +29,15 @@ usersRouter.get('/info/:id', authMiddleware, adminMiddleware, async (req, res) =
 })
 
 // Deletar usuário
-usersRouter.delete('/:id', authMiddleware, async (req, res) => {
-    const { success, statusCode, body } = await usersControllers.deleteUser(req.params.id)
+usersRouter.delete('/delete/:id', authMiddleware, async (req, res) => {
+    const { success, statusCode, body } = await usersControllers.deleteUser(req.params.id, req.user)
 
     res.status(statusCode).send({ success, statusCode, body })
 })
 
 // Atualizar usuário
-usersRouter.put('/:id', authMiddleware, async (req, res) => {
-    const { success, statusCode, body } = await usersControllers.updateUser(req.params.id, req.body)
+usersRouter.put('/edit/:id', authMiddleware, async (req, res) => {
+    const { success, statusCode, body } = await usersControllers.updateUser(req.params.id, req.body, req.user)
 
     res.status(statusCode).send({ success, statusCode, body })
 })

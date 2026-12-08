@@ -113,7 +113,19 @@ export default class UsersDataAccess {
         return result
     }
 
-    async deleteUser(userId) {
+    async deleteUser(userId, user) {
+        const userFound = await Mongo.db
+        .collection(collectionName)
+        .findOne({_id: new ObjectId(userId)})
+
+        if (!userFound) {
+            throw new Error("User not found")
+        }
+
+        if (userId !== user._id && user.role !== 'admin') {
+            throw new Error("You cannot delete other users")
+        }
+
         const result = await Mongo.db
         .collection(collectionName)
         .findOneAndDelete({ _id: new ObjectId(userId) })
@@ -121,7 +133,19 @@ export default class UsersDataAccess {
         return result
     }
 
-    async updateUser(userId, userData) {
+    async updateUser(userId, userData, user) {
+        const userFound = await Mongo.db
+        .collection(collectionName)
+        .findOne({_id: new ObjectId(userId)})
+
+        if (!userFound) {
+            throw new Error("User not found")
+        }
+
+        if (userId !== user._id && user.role !== 'admin') {
+            throw new Error("You cannot change other users data")
+        }
+
         if (userData.password) {
                 const salt = crypto.randomBytes(16)
                 crypto.pbkdf2(userData.password, salt, 310000, 16, 'sha256', async (error, hashedPassword) => {
