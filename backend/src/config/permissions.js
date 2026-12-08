@@ -59,12 +59,7 @@ const permissions = [
     },
     {
         key: 'orders.update',
-        description: 'Atualizar pedidos',
-        group: 'Pedidos'
-    },
-    {
-        key: 'orders.cancel_own',
-        description: 'Cancelar próprios pedidos',
+        description: 'Atualizar pedidos (Cancelar ou colocar como completo)',
         group: 'Pedidos'
     },
 
