@@ -2,13 +2,14 @@ import express from 'express'
 import OrdersControllers from '../controllers/orders.js'
 import authMiddleware from '../middlewares/auth.js'
 import adminMiddleware from '../middlewares/admin.js'
+import permissionsMiddleware from '../middlewares/permissions.js'
 
 const ordersRouter = express.Router()
 
 const ordersControllers = new OrdersControllers()
 
 // Listar todas os pedidos
-ordersRouter.get('/', authMiddleware, adminMiddleware, async (req, res) => {
+ordersRouter.get('/', authMiddleware, permissionsMiddleware('orders.view_all'), async (req, res) => {
     const { success, statusCode, body } = await ordersControllers.getOrders()
 
     res.status(statusCode).send({ success, statusCode, body })

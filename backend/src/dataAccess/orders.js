@@ -235,8 +235,8 @@ export default class OrdersDataAccess {
             throw new Error("Order not found")
         }
 
-        if (order.userId.toString() !== user._id.toString() && !user.role.isAdmin) {
-            throw new Error("This order is not yours to delete")
+        if (order.userId.toString() !== user._id.toString() && !user.role.permissions.some(p => p.key === 'orders.update')) {
+            throw new Error("You can't change the status of this order")
         }
 
         if (order.pickUpStatus !== 'Pending') {
@@ -262,8 +262,8 @@ export default class OrdersDataAccess {
             throw new Error("Order not found!")
         }
 
-        if (order.userId.toString() !== user._id.toString() && !user.role.isAdmin) {
-            throw new Error("This order is not yours to complete")
+        if (order.userId.toString() !== user._id.toString() && !user.role.permissions.some(p => p.key === 'orders.update')) {
+            throw new Error("You can't change the status of this order")
         }
 
         if (order.pickUpStatus !== "Pending") {
