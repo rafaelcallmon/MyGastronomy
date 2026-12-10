@@ -113,7 +113,7 @@ usersRouter.get('/', authMiddleware, permissionsMiddleware('users.view'), async 
 })
 
 // Pega dados de um usuário específico
-usersRouter.get('/:id', authMiddleware, adminMiddleware, async (req, res) => {
+usersRouter.get('/:id', authMiddleware, permissionsMiddleware('users.view'), async (req, res) => {
     const { success, statusCode, body } = await usersControllers.getUserById(req.params.id)
 
     res.status(statusCode).send({ success, statusCode, body })

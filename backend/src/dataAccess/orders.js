@@ -67,7 +67,7 @@ export default class OrdersDataAccess {
             throw new Error("User not found")
         }
 
-        if (userFound._id.toString() !== user._id.toString() && !user.role.isAdmin) {
+        if (userFound._id.toString() !== user._id.toString() && !user.role.permissions.some(p => p.key === 'orders.view_all')) {
             throw new Error(`You cannot get other users' orders.`)
         }
 
