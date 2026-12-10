@@ -142,7 +142,7 @@ export default class UsersDataAccess {
             throw new Error("User not found")
         }
 
-        if (userId !== user._id && !user.role.permissions.some((p) => p.key === 'users.delete')) {
+        if (userId !== user._id && !user.role.permissions.some((p) => p.key === 'users.update')) {
             throw new Error("You cannot change other users data")
         }
 
