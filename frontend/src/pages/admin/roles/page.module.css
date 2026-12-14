@@ -1,0 +1,35 @@
+.pageContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    margin-top: 30px;
+    padding: 5px;
+}
+
+.searchInput {
+    border: none;
+    border-radius: 5px;
+    height: 25px;
+    width: 40%;
+    padding: 10px;
+}
+
+.searchBar {
+    display: flex;
+    gap: 10px;
+    width: 90%;
+    justify-content: center;
+}
+
+.cardGridContainer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 0.5em;
+    align-self: center;
+    width: 100%;
+}
+
+.addBtn:hover {
+    background-color: #012d2b;
+}
