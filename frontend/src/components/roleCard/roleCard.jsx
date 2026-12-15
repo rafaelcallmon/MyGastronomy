@@ -3,7 +3,7 @@ import { GoShieldLock } from "react-icons/go";
 import { FaPen } from "react-icons/fa";
 import { LuUser, LuTrash } from "react-icons/lu";
 
-export default function RoleCard({ role }) {
+export default function RoleCard({ role, onEdit, onDelete }) {
     const authData = JSON.parse(localStorage.getItem('auth'))
 
     return (
@@ -25,8 +25,8 @@ export default function RoleCard({ role }) {
                     <div className={styles.btnsDiv}>
                         {role.key !== 'admin' && role.key !== 'cliente' ? (
                             <>
-                                <button className={styles.editBtn}><FaPen/></button>
-                                <button className={styles.deleteBtn}><LuTrash/></button>
+                                <button className={styles.editBtn} onClick={onEdit}><FaPen/></button>
+                                <button className={styles.deleteBtn} onClick={onDelete}><LuTrash/></button>
                             </>
                         ) : null}
                     </div>

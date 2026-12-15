@@ -33,13 +33,13 @@ export default function rolesServices(token) {
     }
 
     const createRole = async (roleData) => {
-        fetch(`${url}/create`, {
+        return fetch(`${url}/create`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
             },
-            body: roleData
+            body: JSON.stringify(roleData)
         })
         .then((response) => response.json())
         .then((result) => {
@@ -53,6 +53,62 @@ export default function rolesServices(token) {
         })
     }
 
-    return { getRoles, createRole, rolesLoading, rolesList, refetchRoles }
+    const getPermissions = async () => {
+       return fetch(`${url}/permissions`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            }
+        })
+        .then((response) => response.json())
+        .then((result) => {
+            if (result.success) {
+                return result.body
+            } else {
+                console.log(result)
+            }
+        })
+        .catch((error) => {
+            console.log(error);
+        })
+    }
+
+    const updateRole = async (key, roleData) => {
+        return fetch(`${url}/edit/${key}`, {
+            method:'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(roleData)
+        })
+        .then((response) => response.json())
+        .then((result) => {
+           return result
+        })
+        .catch((error) => {
+            console.log(error);
+        })
+    }
+
+    const deleteRole = async (key) => {
+        return fetch(`${url}/delete/${key}`, {
+            method:'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            }
+        })
+        .then((response) => response.json())
+        .then((result) => {
+           return result
+        })
+        .catch((error) => {
+            console.log(error);
+        })
+    }
+
+    return { getRoles, createRole, getPermissions, updateRole, deleteRole, rolesLoading, rolesList, refetchRoles }
 
 }

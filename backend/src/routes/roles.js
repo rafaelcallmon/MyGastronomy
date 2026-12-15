@@ -35,4 +35,11 @@ rolesRouter.delete('/delete/:roleKey', authMiddleware, permissionsMiddleware('ro
     res.status(statusCode).send({success, statusCode, body})
 })
 
+// Listar permissões
+rolesRouter.get('/permissions', authMiddleware, permissionsMiddleware('roles.manage_permissions'), async (req, res) => {
+    const { success, statusCode, body } = await rolesControllers.getAllPermissions()
+
+    res.status(statusCode).send({success, statusCode, body})
+})
+
 export default rolesRouter

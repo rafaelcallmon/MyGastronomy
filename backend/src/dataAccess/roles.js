@@ -34,7 +34,7 @@ export default class RolesDataAccess {
         const result = await Mongo.db
         .collection(collectionName)
         .insertOne({
-            key: roleData.key.trim(),
+            key: roleData.key.trim().toLowerCase(),
             name: roleData.name.trim(),
             description: roleData.description.trim(),
             isAdmin: false,
@@ -97,6 +97,10 @@ export default class RolesDataAccess {
             }
         }
 
+        if (filteredData.permissions.length === 0) {
+            throw new Error(`A role cannot have 0 permissions`)
+        }
+
         const finalData = {
             ...filteredData,
             updatedAt: new Date()
@@ -137,6 +141,14 @@ export default class RolesDataAccess {
         const result = await Mongo.db
         .collection(collectionName)
         .findOneAndDelete({ key: roleKey })
+
+        return result
+    }
+    async getPermissions() {
+        const result = await Mongo.db
+        .collection('permissions')
+        .find({})
+        .toArray()
 
         return result
     }

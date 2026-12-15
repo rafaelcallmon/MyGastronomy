@@ -45,4 +45,14 @@ export default class RolesController {
             return serverError(error)
         }
     }
+
+    async getAllPermissions() {
+        try {
+            const permissions = await this.dataAccess.getPermissions()
+
+            return ok(permissions)
+        } catch (error) {
+            return serverError(error)
+        }
+    }
 }
