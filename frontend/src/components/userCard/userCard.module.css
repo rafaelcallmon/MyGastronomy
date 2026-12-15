@@ -9,6 +9,7 @@
     break-inside: avoid;
     margin-bottom: 0.5em;
     position: relative;
+    box-sizing: border-box;
 }
 
 .btn {
