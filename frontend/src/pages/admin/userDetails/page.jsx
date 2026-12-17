@@ -133,7 +133,7 @@ export default function UserDetailsPage() {
                                     <div className={styles.cardHeader}><FaClipboardUser/> User info</div>
                                     <div>Name: {user.fullname}</div>
                                     <div>Email: {user.email}</div>
-                                    <div>Role: {user.role}</div>
+                                    <div>Role: {user.role.name}</div>
                                     <div>Total of orders: {user.ordersStats.total}</div>
                                     <div>Completed orders: {user.ordersStats.completed}</div>
                                     <div>Pending orders: {user.ordersStats.pending}</div>

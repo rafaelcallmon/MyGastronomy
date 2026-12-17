@@ -8,8 +8,6 @@ export default function usersServices(token) {
     const url = "http://localhost:3000/users"
 
     const getAllUsers = () => {
-        setUsersLoading(true)
-
         fetch(`${url}`, {
             method:'GET',
             headers: {
@@ -82,5 +80,23 @@ export default function usersServices(token) {
         
     } 
 
-    return {getAllUsers, getUserById, getUserInfo, usersLoading, refetchUsers, usersList}
+    const createUser = async (userData) => {
+        return await fetch(`${url}/create`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(userData)
+        })
+        .then((response) => response.json())
+        .then((result) => {
+            return result
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+    }
+
+    return {getAllUsers, getUserById, getUserInfo, createUser, usersLoading, refetchUsers, usersList}
 }

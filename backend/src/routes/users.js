@@ -7,6 +7,7 @@ import crypto from 'crypto'
 import { Mongo } from '../database/mongo.js'
 import jwt from 'jsonwebtoken'
 import {ObjectId} from 'mongodb'
+import { log } from 'console'
 
 const usersRouter = express.Router()
 
@@ -23,10 +24,13 @@ usersRouter.post('/create', authMiddleware, permissionsMiddleware('users.create'
             success: false,
             statusCode: 500,
             body: {
-                text: 'User already exists!'
+                text: 'A user with this email already exists!'
             }
         })
     }
+
+    console.log(req.body.roleKey);
+    
 
     const role = await Mongo.db
         .collection('roles')

@@ -8,7 +8,21 @@ export default class UsersDataAccess {
     async getUsers() {
         const result = await Mongo.db
         .collection(collectionName)
-        .find({})
+        .aggregate([
+            {
+                $lookup: {
+                    from: 'roles',
+                    localField: 'roleKey',
+                    foreignField: 'key',
+                    as: 'role'
+                }
+            }, {
+                $unwind: {
+                    path: '$role',
+                    preserveNullAndEmptyArrays: true
+                }
+            }
+        ])
         .toArray()
 
         return result
@@ -16,8 +30,29 @@ export default class UsersDataAccess {
 
     async getUserById(userId) {
         const result = await Mongo.db
-        .collection(collectionName)
-        .findOne({_id: new ObjectId(userId)})
+            .collection(collectionName)
+            .aggregate([
+                {
+                    $match: {
+                        _id: new ObjectId(userId)
+                    }
+                },
+                {
+                    $lookup: {
+                        from: 'roles',
+                        localField: 'roleKey',
+                        foreignField: 'key',
+                        as: 'role'
+                    }
+                },
+                {
+                    $unwind: {
+                        path: '$role',
+                        preserveNullAndEmptyArrays: true
+                    }
+                }
+            ])
+            .next()
 
         return result
     }
@@ -29,6 +64,20 @@ export default class UsersDataAccess {
             {
                 $match: {
                     _id: new ObjectId(userId)
+                }
+            },
+            {
+                $lookup: {
+                    from: 'roles',
+                    localField: 'roleKey',
+                    foreignField: 'key',
+                    as: 'role'
+                }
+            },
+            {
+                $unwind: {
+                    path: '$role',
+                    preserveNullAndEmptyArrays: true
                 }
             },
             {

@@ -9,7 +9,7 @@ export default function ({user}) {
             <div><LuUser/></div>
             <div>Name: {user.fullname}</div>
             <div>Email: {user.email}</div>
-            <div>Role: {user.role}</div>
+            <div>Role: {user.role.name}</div>
             
             <div className={styles.btnDiv}>
                 <Link to={`/admin/users/view/${user._id}`}>
