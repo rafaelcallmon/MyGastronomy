@@ -4,19 +4,30 @@ import usersServices from "../../../services/users"
 import Loading from "../../loading/page.jsx"
 import UserCard from "../../../components/userCard/userCard.jsx"
 import { Link } from "@mui/material"
+import { LuPlus } from "react-icons/lu";
+import CreateUserPopup from "../../../components/createUserPopup/createUserPopup.jsx"
+import rolesServices from "../../../services/roles.jsx"
 
 export default function AdminUsersPage() {
     const authData = JSON.parse(localStorage.getItem('auth'))
     const [valueToSearch, setValueToSearch] = useState('')
     const [ selectedRole, setSelectedRole ] = useState('all')
     const [ selectedSort, setSelectedSort ] = useState('newest')
-    const { getAllUsers, getUserById, refetchUsers, usersLoading, usersList } = usersServices(authData?.token)
+    const [ openCreate, setOpenCreate ] = useState(false)
+    const { getRoles, refetchRoles, rolesList } = rolesServices(authData?.token)
+    const { getAllUsers, refetchUsers, usersLoading, usersList } = usersServices(authData?.token)
 
     useEffect(() => {
         if (refetchUsers) {
             getAllUsers()
         }
     }, [refetchUsers])
+
+    useEffect(() => {
+        if (refetchRoles) {
+            getRoles()
+        }
+    }, [refetchRoles])
 
     if (usersLoading) {
         return <Loading></Loading>
@@ -27,7 +38,7 @@ export default function AdminUsersPage() {
     const filteredUsers = usersList.filter(user => {
         const checkSearch = user.email.toLowerCase().includes(valueToSearch.toLowerCase()) || user.fullname.toLowerCase().includes(valueToSearch.toLowerCase()) 
 
-        const checkRole = selectedRole === 'all' ? true : user.role === selectedRole
+        const checkRole = selectedRole === 'all' ? true : user.role.key === selectedRole
 
         return checkSearch && checkRole
     })
@@ -44,6 +55,13 @@ export default function AdminUsersPage() {
         }
     })
 
+    const handleCreateClose = (e) => {
+        e.preventDefault()
+
+        setOpenCreate(false)
+        getAllUsers()
+    }
+
     return (
         <>
             <div className={styles.pageContainer}>
@@ -51,6 +69,7 @@ export default function AdminUsersPage() {
 
                 <div className={styles.searchBar}>
                     <input type="text" placeholder="Search a user by name or email" className={styles.searchInput} onChange={(e) => setValueToSearch(e.target.value)}/>
+                    <button className={styles.createBtn} onClick={() => setOpenCreate(true)}><LuPlus/>Create User</button>
                 </div>
 
                 <div className={styles.filterContainer}>
@@ -68,8 +87,9 @@ export default function AdminUsersPage() {
                         <label htmlFor="">Role:</label>
                         <select name="role" id="role" value={selectedRole} onChange={(e) => setSelectedRole(e.target.value)}>
                             <option value="all">All</option>
-                            <option value="user">User</option>
-                            <option value="admin">Admin</option>
+                            {rolesList.map((role) => {
+                                return (<option value={role.key} key={role.key}>{role.name}</option>)
+                            })}
                         </select>
                     </div>
                 </div>
@@ -83,6 +103,8 @@ export default function AdminUsersPage() {
                     })}
                 </div>
             </div>
+            
+            <CreateUserPopup open={openCreate} onClose={handleCreateClose} />
         </>
     )
 }

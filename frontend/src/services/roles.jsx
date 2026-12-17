@@ -3,7 +3,7 @@ import { useState } from "react"
 export default function rolesServices(token) {
     const [rolesLoading, setRolesLoading] = useState(true)
     const [refetchRoles, setRefetchRoles] = useState(true)
-    const [rolesList, setRolesList] = useState(null)
+    const [rolesList, setRolesList] = useState([])
 
     const url = "http://localhost:3000/roles"
 
