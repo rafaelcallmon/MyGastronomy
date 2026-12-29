@@ -58,8 +58,16 @@ export const AuthProvider = ({ children }) => {
         return result
     }
 
+    const hasPermission = (permission) => {
+        if (user.role.permissions.includes(permission)) {
+            return true
+        }
+
+        return false
+    }
+
     return (
-        <AuthContext.Provider value={{isAuthenticated: !!user, user, loading, isAdmin, login: contextLogin, signup: contextSignup, logout: contextLogout}}>
+        <AuthContext.Provider value={{isAuthenticated: !!user, user, loading, isAdmin, login: contextLogin, signup: contextSignup, logout: contextLogout, hasPermission}}>
             {children}
         </AuthContext.Provider>
     )

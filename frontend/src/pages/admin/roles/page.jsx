@@ -7,6 +7,8 @@ import { LuPlus } from "react-icons/lu";
 import CreateRolePopup from "../../../components/createRolePopup/createRolePopup.jsx";
 import ConfirmDeleteRolePopup from "../../../components/confirmDeleteRolePopup/confirmDeleteRolePopup.jsx";
 import ToastMessage from "../../../components/toastMessage/toastMessage.jsx";
+import { useAuth } from "../../../contexts/authContext.jsx";
+import { Navigate } from "react-router-dom";
 
 export default function RolesAdminPage () {
     const authData = JSON.parse(localStorage.getItem('auth'))
@@ -15,11 +17,16 @@ export default function RolesAdminPage () {
     const [ valueToSearch, setValueToSearch] = useState('')
     const [ roleToEdit, setRoleToEdit ] = useState(null)
     const [ roleToDelete, setRoleToDelete ] = useState(null)
+    const { hasPermission } = useAuth()
     const [toast, setToast] = useState({
             visible: false,
             message: "",
             type: 'success'
     })
+
+    if (!hasPermission('roles.view')) {
+        return <Navigate to="/" replace/>
+    }
 
     useEffect(() => {
         if (refetchRoles) {
@@ -103,7 +110,7 @@ export default function RolesAdminPage () {
 
                 <div className={styles.searchBar}>
                     <input type="text" className={styles.searchInput} value={valueToSearch} onChange={(e) => setValueToSearch(e.target.value)} placeholder="Search a role by name"/>
-                    <button className={styles.addBtn} onClick={handleCreateRoleOpen}><LuPlus/>Create Role</button>
+                    {hasPermission('roles.create') && <button className={styles.addBtn} onClick={handleCreateRoleOpen}><LuPlus/>Create Role</button>}
                 </div>
 
                 <div className={styles.cardGridContainer}>

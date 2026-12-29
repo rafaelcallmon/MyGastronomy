@@ -2,9 +2,11 @@ import styles from './roleCard.module.css'
 import { GoShieldLock } from "react-icons/go";
 import { FaPen } from "react-icons/fa";
 import { LuUser, LuTrash } from "react-icons/lu";
+import { useAuth } from '../../contexts/authContext';
 
 export default function RoleCard({ role, onEdit, onDelete }) {
     const authData = JSON.parse(localStorage.getItem('auth'))
+    const { hasPermission } = useAuth()
 
     return (
         <>
@@ -25,8 +27,8 @@ export default function RoleCard({ role, onEdit, onDelete }) {
                     <div className={styles.btnsDiv}>
                         {role.key !== 'admin' && role.key !== 'cliente' ? (
                             <>
-                                <button className={styles.editBtn} onClick={onEdit}><FaPen/></button>
-                                <button className={styles.deleteBtn} onClick={onDelete}><LuTrash/></button>
+                                {hasPermission('roles.update') && <button className={styles.editBtn} onClick={onEdit}><FaPen/></button>}
+                                {hasPermission('roles.delete') && <button className={styles.deleteBtn} onClick={onDelete}><LuTrash/></button>}
                             </>
                         ) : null}
                     </div>

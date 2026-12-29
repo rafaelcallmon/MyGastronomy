@@ -7,6 +7,8 @@ import { Link } from "@mui/material"
 import { LuPlus } from "react-icons/lu";
 import CreateUserPopup from "../../../components/createUserPopup/createUserPopup.jsx"
 import rolesServices from "../../../services/roles.jsx"
+import { useAuth } from "../../../contexts/authContext.jsx"
+import { Navigate } from "react-router-dom"
 
 export default function AdminUsersPage() {
     const authData = JSON.parse(localStorage.getItem('auth'))
@@ -16,6 +18,11 @@ export default function AdminUsersPage() {
     const [ openCreate, setOpenCreate ] = useState(false)
     const { getRoles, refetchRoles, rolesList } = rolesServices(authData?.token)
     const { getAllUsers, refetchUsers, usersLoading, usersList } = usersServices(authData?.token)
+    const { hasPermission } = useAuth()
+
+    if (!hasPermission('users.view')) {
+        return <Navigate to="/" replace/>
+    }
 
     useEffect(() => {
         if (refetchUsers) {
@@ -69,7 +76,7 @@ export default function AdminUsersPage() {
 
                 <div className={styles.searchBar}>
                     <input type="text" placeholder="Search a user by name or email" className={styles.searchInput} onChange={(e) => setValueToSearch(e.target.value)}/>
-                    <button className={styles.createBtn} onClick={() => setOpenCreate(true)}><LuPlus/>Create User</button>
+                    {hasPermission('users.create') && <button className={styles.createBtn} onClick={() => setOpenCreate(true)}><LuPlus/>Create User</button>}
                 </div>
 
                 <div className={styles.filterContainer}>

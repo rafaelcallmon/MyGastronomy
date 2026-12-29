@@ -9,11 +9,13 @@ import {
   LuChevronUp,
 } from "react-icons/lu";
 import ConfirmOrderStatusPopup from "../confirmOrderStatusPopup/confirmOrderStatusPopup";
+import { useAuth } from "../../contexts/authContext";
 
 export default function AdminOrderCard({ order, onCancel, onComplete }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [orderToCancel, setOrderToCancel] = useState(null);
   const [isSelectedToComplete, setIsSelectedToComplete] = useState(false);
+  const { hasPermission } = useAuth()
 
   const handleConfirmCancel = async () => {
     try {
@@ -84,7 +86,7 @@ export default function AdminOrderCard({ order, onCancel, onComplete }) {
           </div>
         )}
         <div>Total: $ {order.total.toFixed(2)}</div>
-        {order.pickUpStatus === "Pending" && (
+        {order.pickUpStatus === "Pending" && hasPermission('orders.update') && (
           <div className={styles.statusBtnsContainer}>
             <button
               className={styles.completeOrderBtn}
