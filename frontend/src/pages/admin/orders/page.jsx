@@ -16,11 +16,12 @@ import "react-datepicker/dist/react-datepicker.css";
 import { registerLocale } from "react-datepicker";
 import { ptBR } from "date-fns/locale/pt-BR";
 import AdminOrderCard from "../../../components/adminOrderCard/adminOrderCard.jsx";
+import { Navigate } from "react-router-dom";
 
 registerLocale("pt-BR", ptBR);
 
 export default function AdminOrdersPage() {
-  const { logout } = useAuth();
+  const { logout, hasPermission } = useAuth();
   const authData = JSON.parse(localStorage.getItem("auth"));
   const { getAllOrders, ordersList, refetchOrders, cancelOrder, completeOrder } =
     orderServices(authData?.token);
@@ -37,6 +38,10 @@ export default function AdminOrdersPage() {
       )
     : null;
   const [valueToSearch, setValueToSearch] = useState("");
+
+  if (!hasPermission('orders.view_all')) {
+        return <Navigate to="/" replace/>
+  }
 
   useEffect(() => {
     if (refetchOrders) {

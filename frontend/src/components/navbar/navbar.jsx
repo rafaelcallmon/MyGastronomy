@@ -22,7 +22,7 @@ export default function Navbar() {
                 <div className={styles.navbarLinksContainer}>
                     <Link to={'/'} className={styles.navbarLink}>Home</Link>
                     <Link to={'/plates'} className={styles.navbarLink}>Plates</Link>
-                    {isAdmin ? (
+                    {user?.role.key !== "cliente" && user != null ? (
                         <Link to={'/admin'} className={styles.navbarLink}>Admin</Link>
                     ) : (
                         null

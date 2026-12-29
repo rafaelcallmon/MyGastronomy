@@ -3,13 +3,13 @@ import  { useAuth } from "../contexts/authContext";
 import Loading from "../pages/loading/page.jsx"
 
 const PrivateAdminRoute = () => {
-    const { isAuthenticated, isAdmin, loading } = useAuth()
+    const { isAuthenticated, isAdmin, loading, user } = useAuth()
 
     if (loading) {
         return <Loading></Loading>
     }
 
-    return isAuthenticated && isAdmin? <Outlet/> : <Navigate to="/" replace/>
+    return isAuthenticated && user.role.key !== "cliente" ? <Outlet/> : <Navigate to="/" replace/>
 }
 
 export default PrivateAdminRoute;

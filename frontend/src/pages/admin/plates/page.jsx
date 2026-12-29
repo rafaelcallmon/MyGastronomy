@@ -11,6 +11,7 @@ import ToastMessage from "../../../components/toastMessage/toastMessage.jsx";
 import UpdatePlatePopup from "../../../components/updatePlatePopup/updatePlatePopup.jsx";
 import AdminPlatePopup from "../../../components/adminPlatePopup/adminPlatePopup.jsx";
 import ConfirmDeleteManyPopup from "../../../components/confirmDeleteManyPopup/confirmDeleteManyPopup.jsx";
+import { useAuth } from "../../../contexts/authContext.jsx";
 
 export default function AdminPlatesPage() {
     const authData = JSON.parse(localStorage.getItem('auth'))
@@ -25,14 +26,19 @@ export default function AdminPlatesPage() {
     const [ selectedSort, setSelectedSort ] = useState("any")
     const [ showAvailable, setShowAvailable ] = useState("all")
     const [ nameToSearch, setNameToSearch ] = useState('')
+    const { hasPermission } = useAuth()
     const [toast, setToast] = useState({
             visible: false,
             message: "",
             type: 'success'
     })
 
+    if (!hasPermission('plates.view')) {
+        return <Navigate to="/" replace/>
+    }
+
     useEffect(() => {
-        if (refetchPlates) {
+        if (refetchPlates & hasPermission('plates.view')) {
             getAllPlates()
         }
     }, [refetchPlates])
@@ -184,7 +190,9 @@ export default function AdminPlatesPage() {
                     <div className={styles.searchBar}>
                         <input className={styles.searchInput} type="text" name="" value={nameToSearch} onChange={(e) => {setNameToSearch(e.target.value); console.log(nameToSearch);
                         }} id="" placeholder="Search plate by name"/>
-                        <button className={`${styles.addBtn} ${isSelectionMode ? styles.hide : ""}`} onClick={handleAddPlateOpen}><LuPlus/>Add Plate</button>
+                        {hasPermission("plates.create") && (
+                            <button className={`${styles.addBtn} ${isSelectionMode ? styles.hide : ""}`} onClick={handleAddPlateOpen}><LuPlus/>Add Plate</button>
+                        )}
                     </div>
 
                     <div className={styles.optionsContainer}>
@@ -215,7 +223,9 @@ export default function AdminPlatesPage() {
                                 <button className={styles.deleteCancelBtn} onClick={cancelDeleteMany}>Cancel</button>
                             </div>
                         ) : (
-                            <button className={styles.deleteManyBtn} onClick={() => setIsSelectionMode(true)}><LuTrash/>Delete Many</button>
+                            hasPermission('plates.delete') && (
+                                <button className={styles.deleteManyBtn} onClick={() => setIsSelectionMode(true)}><LuTrash/>Delete Many</button>
+                            )
                         ) }
                     </div>
 
@@ -236,13 +246,13 @@ export default function AdminPlatesPage() {
                                         <PlateCard plateData={plate} isSelected={platesToDeleteList.some(plateItem => plateItem._id === plate._id) ? true : false}/>
                                     </div>
                                     <div className={`${styles.platesBtnsContainer} ${isSelectionMode ? styles.hide : ""}`}>
-                                        <button className={styles.editBtn} onClick={() => {
+                                        {hasPermission('plates.update') && <button className={styles.editBtn} onClick={() => {
                                             setPlateToUpdate(plate)
-                                        }}><LuSquarePen/>Edit</button>
-                                        <button className={styles.deleteBtn} onClick={() => {
+                                        }}><LuSquarePen/>Edit</button>}
+                                        {hasPermission('plates.delete') && <button className={styles.deleteBtn} onClick={() => {
                                             setPlateToDelete(plate)
                                             handleDeletePlateOpen()
-                                        }}><LuTrash/>Delete</button>
+                                        }}><LuTrash/>Delete</button> }
                                     </div>
                                 </div>
                             ))
